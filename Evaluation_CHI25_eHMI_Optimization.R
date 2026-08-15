@@ -24,6 +24,7 @@ library(GGally)
 library(patchwork)
 library(ggsignif)
 library(knitr)
+library(see)
 
 
 
@@ -66,7 +67,7 @@ main_df <- do.call(rbind, lapply(filesQuestionnaires, function(x) {
 # Trust
 main_df$trust <- (main_df$Trust1 + main_df$Trust2) / 2.0
 
-# predicatbility
+# predictability
 main_df$predictability <- ((6 - main_df$Understanding2) + main_df$Understanding3 + main_df$Understanding1 + (6 - main_df$Understanding4)) / 4.0
 
 # Perceived safety
