@@ -8,8 +8,8 @@ if (requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable())
   }
 }
 
-library(devtools)
-source_url("https://raw.githubusercontent.com/M-Colley/rCode/main/r_functionality.R")
+library(colleyRstats)
+colleyRstats::colleyRstats_setup()
 
 library(data.table)
 library(dplyr)
