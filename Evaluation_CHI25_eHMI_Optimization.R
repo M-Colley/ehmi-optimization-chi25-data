@@ -104,7 +104,7 @@ main_df$UserID <- as.factor(main_df$UserID)
 
 # generateMoboPlot(df = main_df,x = "run", y = "MentalLoad", ytext = "Mental Demand", fillColourGroup = 1, numberSamplingSteps = 5)
 
-main_df %>% ggplot() +
+main_df |> ggplot() +
   aes(x = run, y = MentalLoad, group = 1) +
   scale_fill_see() +
   ylab("Mental Demand") +
@@ -125,7 +125,7 @@ ggsave("plots/bo_runs_mental.pdf", width = 12, height = 9, device = cairo_pdf)
 
 
 
-main_df %>% ggplot() +
+main_df |> ggplot() +
   aes(x = run, y = trust, group = 1) +
   scale_fill_see() +
   ylab("Trust") +
@@ -145,7 +145,7 @@ ggsave("plots/bo_runs_trust.pdf", width = 12, height = 9, device = cairo_pdf)
 
 
 
-main_df %>% ggplot() +
+main_df |> ggplot() +
   aes(x = run, y = predictability, group = 1) +
   scale_fill_see() +
   ylab("Predictability") +
@@ -165,7 +165,7 @@ ggsave("plots/bo_runs_predictability.pdf", width = 12, height = 9, device = cair
 
 
 
-main_df %>% ggplot() +
+main_df |> ggplot() +
   aes(x = run, y = perceivedSafety, group = 1) +
   scale_fill_see() +
   ylab("Perceived Safety") +
@@ -192,7 +192,7 @@ ggsave("plots/bo_runs_perceivedSafetyScore.pdf", width = 12, height = 9, device 
 
 
 
-main_df %>% ggplot() +
+main_df |> ggplot() +
   aes(x = run, y = Aesthetics1, group = 1) +
   scale_fill_see() +
   ylab("Aesthetics") +
@@ -213,7 +213,7 @@ ggsave("plots/bo_runs_Aesthetics1.pdf", width = 12, height = 9, device = cairo_p
 
 
 
-main_df %>% ggplot() +
+main_df |> ggplot() +
   aes(x = run, y = TimeToCross, group = 1) +
   scale_fill_see() +
   ylab("Time To Cross (s)") +
@@ -233,7 +233,7 @@ ggsave("plots/bo_runs_TimeToCross.pdf", width = 12, height = 9, device = cairo_p
 
 
 
-main_df %>% ggplot() +
+main_df |> ggplot() +
   aes(x = run, y = acceptance, group = 1) +
   scale_color_see() +
   ylab("Acceptance") +
@@ -314,7 +314,7 @@ ggsave("plots/correlations_all.pdf", width = 12, height = 9, device = cairo_pdf)
 
 
 
-main_df %>% ggplot() +
+main_df |> ggplot() +
   aes(x = Run, y = Trust, fill = Phase, colour = Phase, group = Phase) +
   scale_color_see() +
   ylab("Trust") +
@@ -336,7 +336,7 @@ main_df %>% ggplot() +
 #   col_name <- names(main_df)[i]
 #
 #   # Create a ggplot for each variable
-#   p <- main_df %>% ggplot() +
+#   p <- main_df |> ggplot() +
 #     aes(x = Run, y = .data[[col_name]], fill = Phase, colour = Phase, group = Phase) +
 #     scale_color_see() + # Make sure you have the required palette installed
 #     ylab(col_name) +
@@ -403,7 +403,7 @@ main_df_true$Blue <- round(main_df_true$b * 255, digits = 0)
 
 
 
-long_df_parameters <- main_df_true %>%
+long_df_parameters <- main_df_true |>
   pivot_longer(cols = 15:23, names_to = "variable", values_to = "value")
 
 
@@ -436,22 +436,22 @@ long_df_parameters$variable <- factor(
 levels(long_df_parameters$variable)
 
 
-long_df_parameters <- long_df_parameters %>%
+long_df_parameters <- long_df_parameters |>
   select(-IsPareto)
 
 
-result2 <- long_df_parameters %>%
-  dplyr::group_by(variable) %>%
+result2 <- long_df_parameters |>
+  dplyr::group_by(variable) |>
   dplyr::summarize(
     Q1 = quantile(value, 0.25, na.rm = TRUE),
     Q3 = quantile(value, 0.75, na.rm = TRUE)
-  ) %>%
-  dplyr::left_join(long_df_parameters, by = c("variable")) %>%
-  dplyr::group_by(variable) %>%
+  ) |>
+  dplyr::left_join(long_df_parameters, by = c("variable")) |>
+  dplyr::group_by(variable) |>
   dplyr::mutate(
     dist_to_Q1 = abs(value - Q1),
     dist_to_Q3 = abs(value - Q3)
-  ) %>%
+  ) |>
   dplyr::summarize(
     Q1 = first(Q1),  # Retain Q1
     Q3 = first(Q3),  # Retain Q3
@@ -472,12 +472,12 @@ writeLines(md_table, "summary_results_iqr_ehmi.md")
 
 # Assuming test_params is your data frame
 # Group by the variable and calculate the statistics
-grouped_data <- long_df_parameters %>% group_by(variable)
-stats <- grouped_data %>%
+grouped_data <- long_df_parameters |> group_by(variable)
+stats <- grouped_data |>
   summarise(
     mean = mean(value, na.rm = TRUE),
     sd = sd(value, na.rm = TRUE)
-  ) %>%
+  ) |>
   mutate(ymin = mean - 1 * sd, ymax = mean + 1 * sd)
 
 print(stats)
@@ -491,7 +491,7 @@ levels(long_df_parameters$variable)
 
 
 
-long_df_parameters %>% ggplot() +
+long_df_parameters |> ggplot() +
   aes(x = variable, y = value, group = 1) +
   geom_rect(
     data = stats, inherit.aes = FALSE,
@@ -818,8 +818,8 @@ design_parameters <- c(
 
 
 # Calculate the Mean and SD for each design parameter by Group
-design_summary <- merged_df %>%
-  group_by(gender) %>%
+design_summary <- merged_df |>
+  group_by(gender) |>
   summarise(across(all_of(design_parameters),
     list(
       mean = ~ mean(., na.rm = TRUE),
@@ -829,7 +829,7 @@ design_summary <- merged_df %>%
       upperiqr = ~ quantile(., 0.75, na.rm = TRUE)   # Q3
     ),
     .names = "{.col}_{.fn}"
-  )) %>%
+  )) |>
   pivot_longer(
     cols = -gender,
     names_to = c("Parameter", ".value"),
@@ -931,7 +931,7 @@ combined_plot <- ggplot(design_summary, aes(x = Parameter, y = mean, color = gen
 # Add BF annotations above each parameter
 combined_plot <- combined_plot +
   geom_text(
-    data = design_summary %>% filter(gender == "female"),
+    data = design_summary |> filter(gender == "female"),
     aes(x = Parameter, y = max(upperiqr) + 0.1 * max(upperiqr), label = bf_annotations[Parameter]),
     color = "black", size = 4, hjust = 0.5
   )
@@ -1024,7 +1024,7 @@ combined_plot
 # Add BF annotations above each parameter
 combined_plot <- combined_plot +
   geom_text(
-    data = design_summary %>% filter(gender == "female"),
+    data = design_summary |> filter(gender == "female"),
     aes(x = Parameter, y = max(upperiqr) + 0.1 * max(upperiqr), label = bf_annotations[Parameter]),
     color = "black", size = 4, hjust = 0.5
   )
@@ -1054,7 +1054,7 @@ print(bf_annotations)
 # Example dataframe with more RGB values (replace with your actual data)
 set.seed(123)
 # Assuming your dataframe has 'Red', 'Green', 'Blue', and 'a' columns
-df <- main_df_true %>%
+df <- main_df_true |>
   mutate(
     Red = round(r * 255, digits = 0),
     Green = round(g * 255, digits = 0),
@@ -1063,11 +1063,11 @@ df <- main_df_true %>%
   ) # 'a' is already the alpha channel, ranging from 0 to 1
 
 # Create a hex color column from RGB values and alpha
-df <- df %>%
+df <- df |>
   mutate(color = rgb(Red / 255, Green / 255, Blue / 255, alpha = Alpha))
 
 # Add row numbers to identify each cell
-df <- df %>%
+df <- df |>
   mutate(row = row_number())
 
 # Set the number of columns in the grid
@@ -1075,7 +1075,7 @@ num_cols <- 25 # Adjust this to fit your desired grid size
 num_rows <- ceiling(nrow(df) / num_cols)
 
 # Create row and column indices for the grid
-df <- df %>%
+df <- df |>
   mutate(
     grid_row = (row - 1) %/% num_cols + 1,
     grid_col = (row - 1) %% num_cols + 1
@@ -1104,16 +1104,16 @@ ggplot(df, aes(x = grid_col, y = grid_row, fill = color)) +
 # Assuming 'User_ID' is present in the dataframe
 
 # Assuming 'User_ID' is present in the dataframe
-df <- main_df_true %>%
+df <- main_df_true |>
   mutate(
     Red = round(r * 255, digits = 0),
     Green = round(g * 255, digits = 0),
     Blue = round(b * 255, digits = 0),
     Alpha = a
-  ) %>%
-  mutate(color = rgb(Red / 255, Green / 255, Blue / 255, alpha = Alpha)) %>%
-  group_by(User_ID) %>%
-  mutate(row = row_number()) %>% # Create row number within each User_ID
+  ) |>
+  mutate(color = rgb(Red / 255, Green / 255, Blue / 255, alpha = Alpha)) |>
+  group_by(User_ID) |>
+  mutate(row = row_number()) |> # Create row number within each User_ID
   ungroup()
 
 # Define the number of rows and columns
@@ -1121,7 +1121,7 @@ num_cols <- n_distinct(df$User_ID) # One column per User_ID
 num_rows <- max(table(df$User_ID)) # Max number of rows within a User_ID group
 
 # Assign grid row and column
-df <- df %>%
+df <- df |>
   mutate(
     grid_col = as.numeric(factor(User_ID)), # Column corresponds to User_ID
     grid_row = row
