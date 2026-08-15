@@ -26,7 +26,7 @@ library(ggsignif)
 library(knitr)
 library(see)
 
-
+dir.create("plots", showWarnings = FALSE) 
 
 dir_path <- "./eHMI-bo-participantdata"
 
@@ -120,7 +120,7 @@ main_df %>% ggplot() +
   stat_poly_eq(use_label(c("eq", "R2"))) +
   stat_poly_line(fullrange = FALSE, alpha = 0.1, linetype = "dashed", linewidth = 0.5) +
   geom_vline(aes(xintercept = 5.5), linetype = "dashed", color = "black", alpha = 0.5)
-ggsave("plots/bo_runs_mental.pdf", width = pdfwidth, height = pdfheight + 2, device = cairo_pdf)
+ggsave("plots/bo_runs_mental.pdf", width = 12, height = 9, device = cairo_pdf)
 
 
 
@@ -141,7 +141,7 @@ main_df %>% ggplot() +
   stat_poly_eq(use_label(c("eq", "R2")), label.y = "middle") +
   stat_poly_line(fullrange = FALSE, alpha = 0.1, linetype = "dashed", linewidth = 0.5) +
   geom_vline(aes(xintercept = 5.5), linetype = "dashed", color = "black", alpha = 0.5)
-ggsave("plots/bo_runs_trust.pdf", width = pdfwidth, height = pdfheight + 2, device = cairo_pdf)
+ggsave("plots/bo_runs_trust.pdf", width = 12, height = 9, device = cairo_pdf)
 
 
 
@@ -161,7 +161,7 @@ main_df %>% ggplot() +
   stat_poly_eq(use_label(c("eq", "R2")), label.y = "middle") +
   stat_poly_line(fullrange = FALSE, alpha = 0.1, linetype = "dashed", linewidth = 0.5) +
   geom_vline(aes(xintercept = 5.5), linetype = "dashed", color = "black", alpha = 0.5)
-ggsave("plots/bo_runs_predictability.pdf", width = pdfwidth, height = pdfheight + 2, device = cairo_pdf)
+ggsave("plots/bo_runs_predictability.pdf", width = 12, height = 9, device = cairo_pdf)
 
 
 
@@ -181,7 +181,7 @@ main_df %>% ggplot() +
   stat_poly_eq(use_label(c("eq", "R2"))) +
   stat_poly_line(fullrange = FALSE, alpha = 0.1, linetype = "dashed", linewidth = 0.5) +
   geom_vline(aes(xintercept = 5.5), linetype = "dashed", color = "black", alpha = 0.5)
-ggsave("plots/bo_runs_perceivedSafetyScore.pdf", width = pdfwidth, height = pdfheight + 2, device = cairo_pdf)
+ggsave("plots/bo_runs_perceivedSafetyScore.pdf", width = 12, height = 9, device = cairo_pdf)
 
 
 
@@ -208,7 +208,7 @@ main_df %>% ggplot() +
   stat_poly_eq(use_label(c("eq", "R2")), label.y = "middle") +
   stat_poly_line(fullrange = FALSE, alpha = 0.1, linetype = "dashed", linewidth = 0.5) +
   geom_vline(aes(xintercept = 5.5), linetype = "dashed", color = "black", alpha = 0.5)
-ggsave("plots/bo_runs_Aesthetics1.pdf", width = pdfwidth, height = pdfheight + 2, device = cairo_pdf)
+ggsave("plots/bo_runs_Aesthetics1.pdf", width = 12, height = 9, device = cairo_pdf)
 
 
 
@@ -229,7 +229,7 @@ main_df %>% ggplot() +
   stat_poly_eq(use_label(c("eq", "R2"))) +
   stat_poly_line(fullrange = FALSE, alpha = 0.1, linetype = "dashed", linewidth = 0.5) +
   geom_vline(aes(xintercept = 5.5), linetype = "dashed", color = "black", alpha = 0.5)
-ggsave("plots/bo_runs_TimeToCross.pdf", width = pdfwidth, height = pdfheight + 2, device = cairo_pdf)
+ggsave("plots/bo_runs_TimeToCross.pdf", width = 12, height = 9, device = cairo_pdf)
 
 
 
@@ -249,7 +249,7 @@ main_df %>% ggplot() +
   stat_poly_eq(use_label(c("eq", "R2")), label.y = "middle") +
   stat_poly_line(fullrange = FALSE, alpha = 0.1, linetype = "dashed", linewidth = 0.5) +
   geom_vline(aes(xintercept = 5.5), linetype = "dashed", color = "black", alpha = 0.5)
-ggsave("plots/bo_runs_acceptance.pdf", width = pdfwidth, height = pdfheight + 2, device = cairo_pdf)
+ggsave("plots/bo_runs_acceptance.pdf", width = 12, height = 9, device = cairo_pdf)
 
 
 
@@ -305,7 +305,7 @@ main_df_inverted_cog$MentalLoad <- 21 - main_df_inverted_cog$MentalLoad
 
 # cor.vars.names must be in right order
 ggstatsplot::ggcorrmat(main_df_inverted_cog |> select(all_of(objectives)), cor.vars.names = c("Trust", "Predictability", "Mental Demand", "Perceived Safety", "Aesthetics", "Acceptance", "TimeToStartCrossing"), matrix.type = "lower", )
-ggsave("plots/correlations_all.pdf", width = pdfwidth, height = pdfheight + 2, device = cairo_pdf)
+ggsave("plots/correlations_all.pdf", width = 12, height = 9, device = cairo_pdf)
 
 # ATTENTION: This would look for the Pareto Front across ALL Participants
 # add_pareto_emoa_column(data = main_df, objectives = objectives)
@@ -372,7 +372,7 @@ main_df_true_inverted_cog$MentalLoad <- 21 - main_df_true_inverted_cog$MentalLoa
 
 # cor.vars.names must be in right order
 ggstatsplot::ggcorrmat(main_df_true_inverted_cog |> select(all_of(objectives)), cor.vars.names = c("Trust", "Predictability", "Mental Demand", "Perceived Safety", "Aesthetics", "Acceptance", "TimeToStartCrossing"), matrix.type = "lower", )
-ggsave("plots/correlations_mobo_true.pdf", width = pdfwidth, height = pdfheight + 2, device = cairo_pdf)
+ggsave("plots/correlations_mobo_true.pdf", width = 12, height = 9, device = cairo_pdf)
 
 
 
@@ -1153,5 +1153,5 @@ ggplot(df, aes(x = User_ID, y = grid_row, fill = color)) +
   # Expand space below the grid for User_ID labels
   scale_y_continuous(expand = expansion(mult = c(0.05, 0.05))) +
   facet_wrap(~ Phase, ncol = 1, labeller = as_labeller(phase_labels, label_parsed))  # Create separate plots for each 'Phase'
-ggsave("plots/color_distribution.pdf", width = pdfwidth, height = pdfheight + 2, device = cairo_pdf)
+ggsave("plots/color_distribution.pdf", width = 12, height = 9, device = cairo_pdf)
 
